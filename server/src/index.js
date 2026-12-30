@@ -31,8 +31,8 @@ app.use((err, req, res, next) => {
 });
 
 const PORT = process.env.PORT || 5000;
-if (!process.env.MONGO_URI) {
-  console.error("MONGO_URI is required. Copy server/.env.example to server/.env and configure it.");
+if (!process.env.MONGO_URI || !process.env.JWT_SECRET) {
+  console.error("MONGO_URI and JWT_SECRET are required. Configure server/.env using server/.env.example.");
   process.exit(1);
 }
 mongoose.connect(process.env.MONGO_URI)
