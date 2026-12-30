@@ -15,6 +15,7 @@ export default function App() {
     <Route path="/register" element={<Auth mode="register"/>}/>
     <Route path="/quizzes" element={<Quizzes/>}/>
     <Route path="/create" element={<ProtectedRoute><CreateQuiz/></ProtectedRoute>}/>
+    <Route path="/edit/:id" element={<ProtectedRoute><CreateQuiz/></ProtectedRoute>}/>
     <Route path="/quiz/:id" element={<TakeQuiz/>}/>
     <Route path="/results" element={<ProtectedRoute><Results/></ProtectedRoute>}/>
     <Route path="*" element={<main className="page-wrap"><h1>Page not found</h1></main>}/>
