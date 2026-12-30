@@ -36,7 +36,7 @@ router.get("/", async (req, res) => {
     const quizzes = await query;
     const items = quizzes.map((q) => ({
       _id: q._id, title: q.title, description: q.description,
-      questionCount: q.questions.length, creator: q.createdBy?.name || "Unknown",
+      questionCount: q.questions.length, creator: q.createdBy?.name || "Unknown", creatorId: q.createdBy?._id?.toString() || null,
       createdAt: q.createdAt
     }));
     if (page === null) return res.json(items);
@@ -96,6 +96,19 @@ router.delete("/:id", auth, async (req, res) => {
   } catch (err) {
     console.error(err);
     res.status(500).json({ message: "Could not delete quiz." });
+  }
+});
+
+// Quiz creators can load the answer key in the editor; public users cannot.
+router.get("/:id/manage", auth, async (req, res) => {
+  try {
+    if (!mongoose.isValidObjectId(req.params.id)) return res.status(400).json({ message: "Invalid quiz ID." });
+    const quiz = await Quiz.findOne({ _id: req.params.id, createdBy: req.user.id });
+    if (!quiz) return res.status(404).json({ message: "Quiz not found or you do not own it." });
+    res.json({ _id: quiz._id, title: quiz.title, description: quiz.description, questions: quiz.questions });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: "Could not load quiz for editing." });
   }
 });
 
